@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html manifest="cache.manifest">
+<html manifest="cache.appcache">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -88,6 +88,7 @@
       font-family: "Courier New", Courier, monospace;
       font-size: 15px;
       color: #4cc9f0;
+      word-break: break-word;
     }
     @keyframes rainbowFlow {
       0% { background-position: 0% 50%; }
@@ -121,11 +122,53 @@
       }, 1500);
     }
 
+    function checkMissingFiles() {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "cache.appcache", true);
+      xhr.onload = function () {
+        if (xhr.status !== 200) {
+          setMsg("[ERROR] cache.appcache returned HTTP " + xhr.status, "#ff4d6d");
+          return;
+        }
+        var lines = xhr.responseText.split(/\r?\n/);
+        var files = [];
+        var inCache = false;
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (line === "CACHE:") { inCache = true; continue; }
+          if (line === "NETWORK:" || line === "FALLBACK:") { inCache = false; continue; }
+          if (inCache && line && line.charAt(0) !== "#") files.push(line);
+        }
+        var missing = [];
+        var done = 0;
+        for (var j = 0; j < files.length; j++) {
+          (function (file) {
+            var req = new XMLHttpRequest();
+            req.open("HEAD", file, true);
+            req.onloadend = function () {
+              if (req.status !== 200) missing.push(file + " (" + req.status + ")");
+              done++;
+              if (done === files.length) {
+                if (missing.length > 0) {
+                  setMsg("[ERROR] Missing/broken files: " + missing.join(", "), "#ff4d6d");
+                } else {
+                  setMsg("[ERROR] All files exist. Clear PS4 browser data, reboot PS4, and retry.", "#ff4d6d");
+                }
+              }
+            };
+            req.send();
+          })(files[j]);
+        }
+      };
+      xhr.send();
+    }
+
     window.applicationCache.addEventListener("progress", DLProgress, false);
     window.applicationCache.oncached = function () { DisplayCacheProgress(); };
     window.applicationCache.onupdateready = function () { DisplayCacheProgress(); };
     window.applicationCache.onerror = function () {
-      setMsg("[ERROR] Cache install failed. Clear browser data and re-open.", "#ff4d6d");
+      setMsg("[ERROR] Cache failed. Checking for missing files...", "#ff4d6d");
+      checkMissingFiles();
     };
   </script>
 
