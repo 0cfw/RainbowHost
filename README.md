@@ -26,6 +26,7 @@ Close and reopen the PS4 browser (you can now disconnect from the internet to us
 Click Launch GoldHEN and wait for it to finish.
 
 ✨ Features
+
 No USB Required — Uses PSFree + Lapse.
 
 One-Click Launch — Simple interface with a live status console.
@@ -35,6 +36,7 @@ Offline Ready — Installs directly to your PS4 browser cache.
 GoldHEN v2.4b18.14 — Included and ready to load.
 
 🙏 Credits
+
 @_AlAzif
 
 ChendoChap
