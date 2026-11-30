@@ -16,11 +16,7 @@ A clean, lightweight **PSFree + Lapse** one-click **GoldHEN v2.4b18.14** host fo
 
 1. Open the **Internet Browser** on your PS4 (Firmware 9.00).
 2. Press **OPTIONS** → **Settings** → **Delete Cookies** and **Clear Website Data** (recommended for a clean install).
-3. Navigate to:
-   ```text
-   [https://0cfw.github.io/RainbowHost/](https://0cfw.github.io/RainbowHost/)
-   Wait for the offline cache to install until it reaches 100%.
-
+3. Navigate to: **[https://0cfw.github.io/RainbowHost/](https://0cfw.github.io/RainbowHost/)**
 Close and reopen the PS4 browser (you can now disconnect from the internet to use it offline).
 
 Click Launch GoldHEN and wait for it to finish.
