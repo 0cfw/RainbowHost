@@ -3,111 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PS4 9.00 Rainbow Host (No USB)</title>
+  <title>PS4 Rainbow Host — 9.00 Firmware Only</title>
+
+  <!-- Modern UI & Console Fonts (with clean offline system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
   <style>
+    /* Global reset */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    /* Dark anime night sky base & layout */
     body {
-      background-color: #0b0b12;
-      background-image: radial-gradient(circle at top, #18182a 0%, #0b0b12 70%);
-      color: #f0f0f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      position: relative;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      overflow-x: hidden;
+      color: #f3f4f8;
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #05060d;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.18) 0%, transparent 55%),
+        linear-gradient(180deg, #04050b 0%, #090b18 52%, #0d0a1c 100%);
+
+      /*
+       * CUSTOM LOCAL BACKGROUND IMAGE (Optional):
+       * To use your own anime wallpaper (e.g., bg.jpg in the same folder),
+       * uncomment the lines below and hide .anime-bg if desired:
+       *
+       * background-image:
+       *   linear-gradient(180deg, rgba(5, 6, 13, 0.65) 0%, rgba(5, 6, 13, 0.85) 100%),
+       *   url('bg.jpg');
+       * background-size: cover;
+       * background-position: center;
+       * background-attachment: fixed;
+       */
     }
 
-    .container {
+    /* Offline inline SVG anime night cityscape layer */
+    .anime-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .anime-bg svg {
       width: 100%;
-      max-width: 700px;
-      background: #13131f;
-      border: 1px solid #26263a;
-      border-radius: 20px;
-      padding: 36px 32px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Subtle atmospheric vignette over the background */
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, transparent 35%, rgba(3, 4, 9, 0.72) 100%),
+        linear-gradient(180deg, rgba(4, 5, 11, 0.25) 0%, rgba(4, 5, 11, 0.6) 100%);
+    }
+
+    /* Clean frosted dark glassmorphism card (NO RGB outline) */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      background: rgba(10, 11, 18, 0.72);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 44px 36px 34px;
       text-align: center;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
+    /* Minimalist frosted pill badge */
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #a4a4c4;
-      background: #1c1c2e;
-      border: 1px solid #2e2e48;
-      padding: 6px 14px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 7px 16px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 22px;
     }
 
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    /* Clean, bold modern silver/white title */
     h1 {
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, #ff3b3b, #ff9f1c, #ffe600, #2ec4b6, #3a86ff, #8338ec, #ff3b3b);
-      background-size: 300% auto;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: rainbowFlow 6s linear infinite;
+      text-shadow: 0 6px 28px rgba(255, 255, 255, 0.08);
     }
 
+    /* Clean subtitle */
     .subtitle {
-      color: #8c8ca8;
-      font-size: 15px;
-      margin-bottom: 32px;
+      color: #94a3b8;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      margin-bottom: 36px;
     }
 
+    .subtitle strong {
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    /* RGB rainbow outline — ONLY on the Launch GoldHEN button */
     .btn-wrap {
       position: relative;
       display: inline-block;
-      padding: 3px;
+      padding: 2px;
       border-radius: 16px;
-      background: linear-gradient(90deg, #ff3b3b, #ff9f1c, #ffe600, #2ec4b6, #3a86ff, #8338ec, #ff3b3b);
+      background: linear-gradient(
+        90deg,
+        #ff3b5c,
+        #ff9f1c,
+        #ffe600,
+        #2ec4b6,
+        #3a86ff,
+        #9b5de5,
+        #ff3b5c
+      );
       background-size: 300% 300%;
       animation: rainbowFlow 4s linear infinite;
-      box-shadow: 0 0 25px rgba(131, 56, 236, 0.35);
-      margin-bottom: 32px;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.5),
+        0 0 22px rgba(155, 93, 229, 0.28);
+      margin-bottom: 36px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
 
     .btn-wrap:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 36px rgba(58, 134, 255, 0.55);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(255, 59, 92, 0.32),
+        0 0 42px rgba(58, 134, 255, 0.36);
     }
 
     .btn-wrap:active {
-      transform: translateY(1px);
+      transform: translateY(1px) scale(0.99);
     }
 
+    /* Sleek dark inner button */
     .one-click-btn {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
       width: 310px;
       max-width: 100%;
-      padding: 20px 32px;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
+      padding: 18px 32px;
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: #ffffff;
-      background: #141422;
+      background: linear-gradient(180deg, #111320 0%, #090a12 100%);
       border: none;
-      border-radius: 13px;
+      border-radius: 14px;
       cursor: pointer;
       outline: none;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, opacity 0.2s ease;
     }
 
     .one-click-btn:hover {
-      background: #1b1b2e;
+      background: linear-gradient(180deg, #171a2b 0%, #0d0f1a 100%);
     }
 
     .one-click-btn:disabled {
@@ -115,18 +216,27 @@
       cursor: not-allowed;
     }
 
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Minimalist dark semi-transparent terminal */
     .cmd-box {
-      background: #08080e;
-      border: 1px solid #242438;
-      border-radius: 14px;
+      background: rgba(5, 6, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
       overflow: hidden;
       text-align: left;
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.55);
     }
 
     .cmd-header {
-      background: #10101b;
-      border-bottom: 1px solid #202033;
-      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -138,9 +248,10 @@
     }
 
     .dot {
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
+      opacity: 0.75;
     }
 
     .dot.red    { background: #ff5f56; }
@@ -148,88 +259,254 @@
     .dot.green  { background: #27c93f; }
 
     .cmd-title {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 12px;
-      color: #7c7c9a;
-      letter-spacing: 1px;
+      font-family: "JetBrains Mono", "Courier New", Courier, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
 
     .cmd-clear {
-      background: transparent;
-      border: 1px solid #2c2c44;
-      color: #8f8fb0;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #94a3b8;
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 6px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 8px;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .cmd-clear:hover {
       color: #ffffff;
-      border-color: #55557a;
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .cmd-output {
-      height: 200px;
+      height: 195px;
       overflow-y: auto;
-      padding: 16px;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 14px;
-      line-height: 1.65;
-      color: #d6d6e8;
+      padding: 16px 18px;
+      font-family: "JetBrains Mono", "Courier New", Courier, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    .cmd-output::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .cmd-output::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .cmd-output::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
     }
 
     .cmd-line {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       word-break: break-word;
     }
 
     .cmd-time {
-      color: #5d5d7a;
+      color: #475569;
       margin-right: 8px;
     }
 
-    .cmd-info    { color: #4cc9f0; }
-    .cmd-success { color: #2ec4b6; }
-    .cmd-warn    { color: #ffbe0b; }
-    .cmd-error   { color: #ff4d6d; }
+    .cmd-info    { color: #38bdf8; }
+    .cmd-success { color: #34d399; }
+    .cmd-warn    { color: #fbbf24; }
+    .cmd-error   { color: #fb7185; }
 
+    /* Subtle footer credits */
     .credits {
-      margin-top: 22px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 12px;
-      color: #6c6c8a;
+      color: #64748b;
+      line-height: 1.6;
     }
 
     .credits span {
-      color: #9b9bc0;
-      margin: 0 6px;
+      color: #94a3b8;
+      margin: 0 5px;
+      transition: color 0.2s ease;
     }
 
+    .credits span:hover {
+      color: #f8fafc;
+    }
+
+    /* Animations */
     @keyframes rainbowFlow {
       0%   { background-position: 0% 50%; }
       100% { background-position: 300% 50%; }
     }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 520px) {
+      .container {
+        padding: 32px 20px 26px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+      }
+
+      .btn-wrap,
+      .one-click-btn {
+        width: 100%;
+      }
+
+      .one-click-btn {
+        padding: 16px 24px;
+        font-size: 15px;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- Safe offline cache check for PS4 browser -->
   <script>
-    if (window.applicationCache && window.applicationCache.status == '0') {
-      window.location.replace("cache.html");
-    }
+    try {
+      if (window.applicationCache && window.applicationCache.status == '0') {
+        window.location.replace("cache.html");
+      }
+    } catch (e) {}
   </script>
 
-  <div class="container">
-    <div class="badge">Firmware 9.00 &bull; No USB</div>
-    <h1>RAINBOW HOST</h1>
-    <p class="subtitle">PSFree + Lapse One-Click GoldHEN v2.4b18.14 Loader</p>
+  <!-- Inline SVG Dark Anime Night Skyline Background (100% offline-ready) -->
+  <div class="anime-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#04050c"/>
+          <stop offset="50%" stop-color="#0b0d1f"/>
+          <stop offset="82%" stop-color="#17112e"/>
+          <stop offset="100%" stop-color="#090814"/>
+        </linearGradient>
 
+        <radialGradient id="moonGlow" cx="78%" cy="22%" r="28%">
+          <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.32"/>
+          <stop offset="45%" stop-color="#6366f1" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#090b18" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="horizonMist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.18"/>
+        </linearGradient>
+
+        <linearGradient id="cityFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#131126"/>
+          <stop offset="100%" stop-color="#070712"/>
+        </linearGradient>
+
+        <linearGradient id="cityNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a0a16"/>
+          <stop offset="100%" stop-color="#03040a"/>
+        </linearGradient>
+
+        <filter id="softBlur">
+          <feGaussianBlur stdDeviation="8"/>
+        </filter>
+      </defs>
+
+      <!-- Night Sky -->
+      <rect width="1440" height="900" fill="url(#skyGrad)"/>
+      <rect width="1440" height="900" fill="url(#moonGlow)"/>
+
+      <!-- Subtle Starfield -->
+      <g fill="#e2e8f0" opacity="0.65">
+        <circle cx="110" cy="85" r="1.2"/>
+        <circle cx="240" cy="140" r="0.9"/>
+        <circle cx="370" cy="68" r="1.4"/>
+        <circle cx="490" cy="195" r="1"/>
+        <circle cx="620" cy="92" r="1.1"/>
+        <circle cx="760" cy="145" r="0.8"/>
+        <circle cx="880" cy="70" r="1.3"/>
+        <circle cx="980" cy="180" r="1"/>
+        <circle cx="1280" cy="95" r="1.4"/>
+        <circle cx="1365" cy="175" r="1"/>
+        <circle cx="190" cy="270" r="0.8"/>
+        <circle cx="530" cy="285" r="0.9"/>
+        <circle cx="910" cy="260" r="1.1"/>
+        <circle cx="1210" cy="310" r="0.8"/>
+      </g>
+
+      <!-- Shooting Star Accent -->
+      <line x1="310" y1="110" x2="430" y2="165" stroke="#a5f3fc" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- Glowing Crescent Moon -->
+      <g transform="translate(1120, 195)">
+        <circle cx="0" cy="0" r="46" fill="#c4b5fd" opacity="0.14" filter="url(#softBlur)"/>
+        <path d="M 10 -34 A 34 34 0 1 0 32 22 A 26 26 0 1 1 10 -34 Z" fill="#e2e8f0" opacity="0.9"/>
+      </g>
+
+      <!-- Ambient Violet/Cyan Horizon Mist -->
+      <rect x="0" y="520" width="1440" height="380" fill="url(#horizonMist)"/>
+
+      <!-- Distant City Skyline Silhouette -->
+      <path d="M0 900 L0 670 L75 670 L75 615 L140 615 L140 660 L195 660 L195 570 L245 570 L245 545 L260 545 L260 570 L285 570 L285 650 L360 650 L360 590 L440 590 L440 640 L515 640 L515 530 L565 530 L565 505 L575 505 L575 530 L610 530 L610 620 L700 620 L700 580 L785 580 L785 655 L850 655 L850 560 L925 560 L925 630 L1010 630 L1010 515 L1065 515 L1065 485 L1073 485 L1073 515 L1115 515 L1115 615 L1210 615 L1210 575 L1295 575 L1295 645 L1370 645 L1370 600 L1440 600 L1440 900 Z" fill="url(#cityFar)"/>
+
+      <!-- Foreground Cyberpunk / Anime Skyline -->
+      <path d="M0 900 L0 725 L110 725 L110 650 L185 650 L185 710 L265 710 L265 610 L335 610 L335 730 L430 730 L430 665 L510 665 L510 715 L625 715 L625 635 L710 635 L710 740 L820 740 L820 655 L910 655 L910 720 L1035 720 L1035 620 L1130 620 L1130 710 L1245 710 L1245 660 L1350 660 L1350 725 L1440 725 L1440 900 Z" fill="url(#cityNear)"/>
+
+      <!-- Subtle Neon City Windows & Rooftop Accents -->
+      <g opacity="0.55">
+        <rect x="285" y="635" width="26" height="3" fill="#38bdf8"/>
+        <rect x="285" y="650" width="14" height="3" fill="#38bdf8"/>
+        <rect x="645" y="660" width="32" height="3" fill="#a855f7"/>
+        <rect x="645" y="675" width="20" height="3" fill="#a855f7"/>
+        <rect x="1058" y="645" width="38" height="3" fill="#22d3ee"/>
+        <rect x="1058" y="660" width="24" height="3" fill="#22d3ee"/>
+        <rect x="1265" y="685" width="28" height="3" fill="#f472b6"/>
+        <circle cx="570" cy="502" r="2.2" fill="#f43f5e"/>
+        <circle cx="1069" cy="482" r="2.2" fill="#f43f5e"/>
+      </g>
+    </svg>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Main Frosted Glass Card -->
+  <div class="container">
+    <!-- Top firmware badge -->
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Only working for 9.00 Firmware
+    </div>
+
+    <!-- Main title & subtitle -->
+    <h1>RAINBOW HOST</h1>
+    <p class="subtitle">PSFree + Lapse &bull; One-Click <strong>GoldHEN v2.4b18.14</strong> Loader</p>
+
+    <!-- RGB-outlined Launch GoldHEN button -->
     <div class="btn-wrap">
       <button id="launchBtn" class="one-click-btn" onclick="startOneClick()">
-        Launch GoldHEN
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+        </svg>
+        <span id="btnLabel">Launch GoldHEN</span>
       </button>
     </div>
 
+    <!-- Minimalist dark terminal console -->
     <div class="cmd-box">
       <div class="cmd-header">
         <div class="cmd-dots">
@@ -237,14 +514,15 @@
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <span class="cmd-title">command // status</span>
+        <span class="cmd-title">console // status</span>
         <button class="cmd-clear" onclick="clearConsole()">Clear</button>
       </div>
       <div id="msgs" class="cmd-output">
-        <div class="cmd-line"><span class="cmd-time">[READY]</span><span class="cmd-info">PSFree + Lapse host initialized. Press Launch GoldHEN to start...</span></div>
+        <div class="cmd-line"><span class="cmd-time">[READY]</span><span class="cmd-info">PSFree + Lapse host initialized (9.00 Firmware only). Press Launch GoldHEN to start...</span></div>
       </div>
     </div>
 
+    <!-- Footer credits -->
     <div class="credits">
       Credits: <span>@_AlAzif</span> &bull; <span>ChendoChap</span> &bull; <span>@Kameleonre_</span> &bull; <span>SiSTR0</span> &bull; <span>Abc</span>
     </div>
@@ -253,7 +531,13 @@
   <script>
     var consoleBox = document.getElementById("msgs");
     var launchBtn  = document.getElementById("launchBtn");
+    var btnLabel   = document.getElementById("btnLabel");
 
+    /**
+     * Appends a timestamped status message to the console output.
+     * @param {string} message - Text to display
+     * @param {string} [type="info"] - Severity class (info, success, warn, error)
+     */
     function logCommand(message, type) {
       var now = new Date();
       var time = now.toTimeString().split(" ")[0];
@@ -264,28 +548,41 @@
       consoleBox.scrollTop = consoleBox.scrollHeight;
     }
 
+    /**
+     * Clears the terminal output and logs a ready message.
+     */
     function clearConsole() {
       consoleBox.innerHTML = "";
       logCommand("Console cleared. Ready.", "info");
     }
 
+    /**
+     * Handles script load failure and re-enables the launch button for retry.
+     */
     function onScriptError() {
       logCommand("Content not found! Clear browser data and re-install offline cache.", "error");
       launchBtn.disabled = false;
-      launchBtn.textContent = "Retry GoldHEN";
+      btnLabel.textContent = "Retry GoldHEN";
     }
 
+    /**
+     * Initiates the one-click GoldHEN exploit sequence.
+     */
     function startOneClick() {
       launchBtn.disabled = true;
-      launchBtn.textContent = "Running...";
-      logCommand("Starting 9.00 PSFree + Lapse exploit (No USB required)...", "info");
+      btnLabel.textContent = "Running...";
+      logCommand("Starting PSFree + Lapse exploit (Only working for 9.00 Firmware)...", "info");
       logCommand("Loading GoldHEN v2.4b18.14... Please wait...", "warn");
 
-      var script = document.createElement("script");
-      script.type = "module";
-      script.src = "900/alert.js";
-      script.onerror = onScriptError;
-      document.head.appendChild(script);
+      try {
+        var script = document.createElement("script");
+        script.type = "module";
+        script.src = "900/alert.js";
+        script.onerror = onScriptError;
+        document.head.appendChild(script);
+      } catch (err) {
+        onScriptError();
+      }
     }
   </script>
 </body>
